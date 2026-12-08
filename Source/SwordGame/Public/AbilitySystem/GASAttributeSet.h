@@ -32,7 +32,7 @@ public:
     FAttributesInitialized OnAttributesInitialized;
 
     UPROPERTY(ReplicatedUsing = OnRep_AttributesInitialized)
-    bool bAttributesInitialized = false;
+    bool bAttributesInitialized{ false };
 
     UFUNCTION()
     void OnRep_AttributesInitialized();
@@ -49,6 +49,12 @@ public:
     UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxMana)
     FGameplayAttributeData MaxMana;
 
+    UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Treasure)
+    FGameplayAttributeData Treasure;
+
+    UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxTreasure)
+    FGameplayAttributeData MaxTreasure;
+
     UFUNCTION()
     void OnRep_Health(const FGameplayAttributeData& OldValue);
 
@@ -61,8 +67,16 @@ public:
     UFUNCTION()
     void OnRep_MaxMana(const FGameplayAttributeData& OldValue);
 
+    UFUNCTION()
+    void OnRep_Treasure(const FGameplayAttributeData& OldValue);
+
+    UFUNCTION()
+    void OnRep_MaxTreasure(const FGameplayAttributeData& OldValue);
+
     ATTRIBUTE_ACCESSORS(ThisClass, Health);
     ATTRIBUTE_ACCESSORS(ThisClass, MaxHealth);
     ATTRIBUTE_ACCESSORS(ThisClass, Mana);
     ATTRIBUTE_ACCESSORS(ThisClass, MaxMana);
+    ATTRIBUTE_ACCESSORS(ThisClass, Treasure);
+    ATTRIBUTE_ACCESSORS(ThisClass, MaxTreasure);
 };

@@ -12,6 +12,8 @@ void UGASAttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
     DOREPLIFETIME_CONDITION_NOTIFY(ThisClass, MaxHealth, COND_None, REPNOTIFY_Always);
     DOREPLIFETIME_CONDITION_NOTIFY(ThisClass, Mana, COND_None, REPNOTIFY_Always);
     DOREPLIFETIME_CONDITION_NOTIFY(ThisClass, MaxMana, COND_None, REPNOTIFY_Always);
+    DOREPLIFETIME_CONDITION_NOTIFY(ThisClass, Treasure, COND_None, REPNOTIFY_Always);
+    DOREPLIFETIME_CONDITION_NOTIFY(ThisClass, MaxTreasure, COND_None, REPNOTIFY_Always);
 
     DOREPLIFETIME(ThisClass, bAttributesInitialized);
 }
@@ -46,4 +48,12 @@ void UGASAttributeSet::OnRep_Mana(const FGameplayAttributeData& OldValue) {
 
 void UGASAttributeSet::OnRep_MaxMana(const FGameplayAttributeData& OldValue) {
     GAMEPLAYATTRIBUTE_REPNOTIFY(ThisClass, MaxMana, OldValue);
+}
+
+void UGASAttributeSet::OnRep_Treasure(const FGameplayAttributeData& OldValue) {
+    GAMEPLAYATTRIBUTE_REPNOTIFY(ThisClass, Treasure, OldValue);
+}
+
+void UGASAttributeSet::OnRep_MaxTreasure(const FGameplayAttributeData& OldValue) {
+    GAMEPLAYATTRIBUTE_REPNOTIFY(ThisClass, MaxTreasure, OldValue);
 }

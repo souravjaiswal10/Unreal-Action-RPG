@@ -14,6 +14,7 @@ class UAttributeSet;
 class AAIController;
 class AWeapon;
 class UPawnSensingComponent;
+class ATreasures;
 
 /**
  *
@@ -117,6 +118,9 @@ private:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sword|Weapons", meta = (AllowPrivateAccess = "true"))
     TObjectPtr<AWeapon> EquippedWeapon{};
+
+    UPROPERTY(EditAnywhere, Category = "Sword|Treasure")
+    TArray<TSubclassOf<ATreasures>> TreasureClasses{};
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sword|AI", meta = (AllowPrivateAccess = "true"))
     float AcceptanceRadius{20.f};
