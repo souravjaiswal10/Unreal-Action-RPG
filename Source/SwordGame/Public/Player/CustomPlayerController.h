@@ -38,6 +38,7 @@ protected:
     void Secondary();
     void Tertiary();
     void Aura();
+    void TeleportTo();
     void ActivateAbility(const FGameplayTag& AbilityTag) const;
     bool IsAlive() const;
 
@@ -68,6 +69,9 @@ private:
 
     UPROPERTY(EditDefaultsOnly, Category = "Sword|Input|Abilities")
     TObjectPtr<UInputAction> AuraAction{};
+
+    UPROPERTY(EditDefaultsOnly, Category = "Sword|Input|Abilities")
+    TObjectPtr<UInputAction> TeleportToAction{};
 
 public:
     void SetOverlappingItem();
