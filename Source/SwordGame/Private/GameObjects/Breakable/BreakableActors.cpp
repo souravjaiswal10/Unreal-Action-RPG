@@ -50,7 +50,7 @@ void ABreakableActors::OnHit(const FVector& ImpactPoint) {
     if (IsValid(World) && TreasureClasses.Num() > 0) {
         FVector Location{GetActorLocation()};
         Location.Z += 75.f;
-        const int32 Selection{ FMath::RandRange(0, TreasureClasses.Num() - 1) };
+        const int32 Selection{FMath::RandRange(0, TreasureClasses.Num() - 1)};
         World->SpawnActor<ATreasures>(TreasureClasses[Selection], Location, GetActorRotation());
     }
 }

@@ -44,9 +44,6 @@ void AWeapon::SetWeaponOwner(AActor* AvatarActor) {
     WeaponOwner = AvatarActor;
 }
 
-void AWeapon::SetAuraActive(bool bIsActive) {
-}
-
 void AWeapon::BeginPlay() {
     Super::BeginPlay();
 
@@ -56,10 +53,12 @@ void AWeapon::BeginPlay() {
 void AWeapon::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
     bool bFromSweep, const FHitResult& SweepResult) {
     Super::OnSphereOverlap(OverlappedComponent, OtherActor, OtherComp, OtherBodyIndex, bFromSweep, SweepResult);
+    bEquip = true;
 }
 
 void AWeapon::OnSphereEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex) {
     Super::OnSphereEndOverlap(OverlappedComponent, OtherActor, OtherComp, OtherBodyIndex);
+    bEquip = false;
 }
 
 void AWeapon::OnBoxOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
@@ -92,7 +91,6 @@ void AWeapon::TriggerWeaponBoxTraceEvent() {
 
         CurrentWeaponTrace.Start = BoxTraceStart->GetComponentLocation();
         CurrentWeaponTrace.End = BoxTraceEnd->GetComponentLocation();
-        CurrentWeaponTrace.ImpactPoint = ImpactPoint;
         CurrentWeaponTrace.WeaponOwner = GetWeaponOwner();
 
         // 4. Send the event using a specific Gameplay Tag

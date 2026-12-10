@@ -11,20 +11,20 @@ TArray<AActor*> UPrimaryGameplayAbility::HitBoxOverlapTest(FGameplayEventData Pa
     TArray<AActor*> ActorsToIgnore;
     ActorsToIgnore.Add(GetAvatarActorFromActorInfo());
 
-    const auto* weapon = Cast<AWeapon>(Payload.OptionalObject);
-    if (IsValid(weapon)) {
-        auto start = weapon->GetCurrentWeaponTrace().Start;
+    const auto* weapon{Cast<AWeapon>(Payload.OptionalObject)};
+    if (!IsValid(weapon)) {
+        return TArray<AActor*>();
     }
 
     TArray<AActor*> ActorsHit{};
 
     FHitResult BoxHit{};
-    UKismetSystemLibrary::BoxTraceSingle(weapon, weapon->GetCurrentWeaponTrace().Start, weapon->GetCurrentWeaponTrace().Start, FVector(5.f, 5.f, 5.f),
-        weapon->GetBoxTraceStart()->GetComponentRotation(), ETraceTypeQuery::TraceTypeQuery1, false, ActorsToIgnore, EDrawDebugTrace::ForDuration, BoxHit,
+    UKismetSystemLibrary::BoxTraceSingle(weapon, weapon->GetCurrentWeaponTrace().Start, weapon->GetCurrentWeaponTrace().End, FVector(5.f, 5.f, 5.f),
+        weapon->GetBoxTraceStart()->GetComponentRotation(), ETraceTypeQuery::TraceTypeQuery1, false, ActorsToIgnore, EDrawDebugTrace::None, BoxHit,
         true);
 
     ActorsHit.AddUnique(BoxHit.GetActor());
-
+    weapon->GetCurrentWeaponTrace().ImpactPoint = BoxHit.ImpactPoint;
     if (bDrawDebugs) {
         DRAW_SPHERE_COLOR(BoxHit.ImpactPoint, FColor::Orange);
     }

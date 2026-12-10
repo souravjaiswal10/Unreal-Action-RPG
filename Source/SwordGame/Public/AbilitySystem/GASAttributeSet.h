@@ -32,7 +32,7 @@ public:
     FAttributesInitialized OnAttributesInitialized;
 
     UPROPERTY(ReplicatedUsing = OnRep_AttributesInitialized)
-    bool bAttributesInitialized{ false };
+    bool bAttributesInitialized{false};
 
     UFUNCTION()
     void OnRep_AttributesInitialized();

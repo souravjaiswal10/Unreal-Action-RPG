@@ -15,9 +15,17 @@ struct FGameplayEventData;
 USTRUCT(BlueprintType)
 struct FWeaponTrace {
     GENERATED_BODY()
+
+    UPROPERTY(BlueprintReadOnly)
     FVector Start;
+
+    UPROPERTY(BlueprintReadOnly)
     FVector End;
+
+    UPROPERTY(BlueprintReadOnly)
     FVector ImpactPoint;
+
+    UPROPERTY(BlueprintReadOnly)
     AActor* WeaponOwner;
 };
 
@@ -30,6 +38,10 @@ class SWORDGAME_API AWeapon : public AItem {
 
 public:
     AWeapon();
+
+    DECLARE_DELEGATE_OneParam(FDelegateName, bool);
+
+    bool CanEquip() const { return bEquip; }
     void Equip(USceneComponent* InParent, FName InSocketName);
 
     void AttachMeshToSocket(USceneComponent* InParent, const FName& InSocketName);
@@ -43,9 +55,6 @@ public:
     AActor* GetWeaponOwner() const { return WeaponOwner; }
 
     UFUNCTION(BlueprintCallable)
-    FVector GetImpactPoint() const { return ImpactPoint; }
-
-    UFUNCTION(BlueprintCallable)
     UStaticMeshComponent* GetItemMesh() const { return ItemMesh; }
 
     UFUNCTION(BlueprintCallable)
@@ -55,9 +64,6 @@ public:
 
     UFUNCTION(BlueprintImplementableEvent)
     void CreateFields(const FVector& FieldLocation) const;
-
-    UFUNCTION(BlueprintCallable, Category = "Effects")
-    void SetAuraActive(bool bIsActive);
 
 protected:
     virtual void BeginPlay() override;
@@ -88,11 +94,13 @@ private:
 
     TArray<AActor*> IgnoreActors{};
 
-    FVector ImpactPoint{};
-
     AActor* WeaponOwner{};
 
     FGameplayEventData PayloadForHitReact{};
 
     FWeaponTrace CurrentWeaponTrace{};
+
+    FDelegateName OnSphereOverlapDelegate{};
+
+    bool bEquip{false};
 };

@@ -105,7 +105,7 @@ void APlayerCharacter::Destroyed() {
     }
 
     if (IsValid(GEngine)) {
-        GEngine->AddOnScreenDebugMessage(-1, 3.f, FColor::Red, FString::Printf(TEXT("%s Destroying The Player Character!"), *GetName()));
+        //GEngine->AddOnScreenDebugMessage(-1, 3.f, FColor::Red, FString::Printf(TEXT("%s Destroying The Player Character!"), *GetName()));
     }
 }
 

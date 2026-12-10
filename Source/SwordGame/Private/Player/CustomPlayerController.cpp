@@ -85,7 +85,6 @@ void ACustomPlayerController::Look(const FInputActionValue& Value) {
 }
 
 void ACustomPlayerController::EKeyPressed() {
-    //ActivateAbility(Tags::Abilities::WeaponEquip);
     if (!IsAlive())
         return;
     if (TObjectPtr<APlayerCharacter> PlayerCharacter{Cast<APlayerCharacter>(GetPawn())}) {
@@ -96,7 +95,6 @@ void ACustomPlayerController::EKeyPressed() {
 void ACustomPlayerController::Primary() {
     ActivateAbility(Tags::Abilities::Primary);
 
-    // Integrate this as a gameplay ability instead of calling the function directly
     if (TObjectPtr<APlayerCharacter> PlayerCharacter{Cast<APlayerCharacter>(GetPawn())}) {
         PlayerCharacter->Attack();
     }
