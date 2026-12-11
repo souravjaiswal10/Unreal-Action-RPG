@@ -227,7 +227,6 @@ void AEnemyCharacter::HandleDeath() {
     if (!IsValid(AIController))
         return;
     AIController->StopMovement();
-    SetLifeSpan(5.f);
 
     TObjectPtr<UWorld> World{GetWorld()};
     if (IsValid(World) && TreasureClasses.Num() > 0) {
