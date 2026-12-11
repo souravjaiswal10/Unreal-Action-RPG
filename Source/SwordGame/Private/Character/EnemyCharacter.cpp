@@ -199,7 +199,7 @@ void AEnemyCharacter::BeginPlay() {
     if (IsValid(World)) {
         TObjectPtr<AWeapon> DefaultWeapon{World->SpawnActor<AWeapon>(WeaponClass)};
         if (IsValid(DefaultWeapon)) {
-            DefaultWeapon->Equip(GetMesh(), FName("RightHandSocket"));
+            DefaultWeapon->Equip(GetMesh(), FName("WeaponSocket"));
             EquippedWeapon = DefaultWeapon;
         }
     }

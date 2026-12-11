@@ -22,6 +22,11 @@ namespace Tags {
         namespace Enemy {
             UE_DECLARE_GAMEPLAY_TAG_EXTERN(HitReact);
             UE_DECLARE_GAMEPLAY_TAG_EXTERN(Attack);
+        } // namespace Enemy
+            namespace Effects {
+            UE_DECLARE_GAMEPLAY_TAG_EXTERN(Heal);
+            UE_DECLARE_GAMEPLAY_TAG_EXTERN(Magic);
+            UE_DECLARE_GAMEPLAY_TAG_EXTERN(PowerUp);
         }
 	} // namespace Abilities
 
@@ -72,5 +77,7 @@ namespace Tags {
     namespace Cooldowns {
         UE_DECLARE_GAMEPLAY_TAG_EXTERN(Secondary);
         UE_DECLARE_GAMEPLAY_TAG_EXTERN(Tertiary);
+        UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effects);
+        UE_DECLARE_GAMEPLAY_TAG_EXTERN(TeleportTo);
     } // namespace Cooldowns
 } // namespace Tags

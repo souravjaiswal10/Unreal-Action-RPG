@@ -20,6 +20,11 @@ namespace Tags {
         UE_DEFINE_GAMEPLAY_TAG_COMMENT(HitReact, "Tags.Abilities.Enemy.HitReact", "Tag for the Hit React Ability")
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Attack, "Tags.Abilities.Enemy.Attack", "Tag for the Attack Ability")
         }
+	namespace Effects {
+        UE_DEFINE_GAMEPLAY_TAG_COMMENT(Heal, "Tags.Abilities.Effects.Heal", "Tag for the Heal Ability")
+		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Magic, "Tags.Abilities.Effects.Magic", "Tag for the Magic Ability")
+        UE_DEFINE_GAMEPLAY_TAG_COMMENT(PowerUp, "Tags.Abilities.Effects.PowerUp", "Tag for the PowerUp Ability")
+        }
 	}
 
 	namespace SetByCaller {
@@ -70,5 +75,7 @@ namespace Tags {
 	namespace Cooldowns {
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Secondary, "Tags.Cooldowns.Secondary", "Tag for the Secondary Cooldown")
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Tertiary, "Tags.Cooldowns.Tertiary", "Tag for the Tertiary Cooldown")
+		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Effects, "Tags.Cooldowns.Effects", "Tag for the Effects Cooldown")
+		UE_DEFINE_GAMEPLAY_TAG_COMMENT(TeleportTo, "Tags.Cooldowns.TeleportTo", "Tag for the TeleportTo Cooldown")
     } // namespace Cooldowns
 } // namespace Tags
