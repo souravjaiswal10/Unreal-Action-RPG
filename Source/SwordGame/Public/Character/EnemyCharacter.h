@@ -124,7 +124,7 @@ private:
     TArray<TSubclassOf<ATreasures>> TreasureClasses{};
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sword|AI", meta = (AllowPrivateAccess = "true"))
-    float AcceptanceRadius{20.f};
+    float AcceptanceRadius{40.f};
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sword|AI", meta = (AllowPrivateAccess = "true"))
     float MinAttackDelay{.1f};

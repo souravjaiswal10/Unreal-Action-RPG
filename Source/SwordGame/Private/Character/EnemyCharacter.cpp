@@ -27,14 +27,6 @@ AEnemyCharacter::AEnemyCharacter() {
     AbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Minimal);
     AttributeSet = CreateDefaultSubobject<UGASAttributeSet>("AttributeSet");
 
-    /*GetMesh()->SetCollisionObjectType(ECollisionChannel::ECC_WorldDynamic);
-    GetMesh()->SetCollisionResponseToChannel(ECollisionChannel::ECC_Visibility, ECollisionResponse::ECR_Block);
-    GetMesh()->SetCollisionResponseToChannel(ECollisionChannel::ECC_Camera, ECollisionResponse::ECR_Ignore);
-    GetMesh()->SetGenerateOverlapEvents(true);
-    GetCapsuleComponent()->SetCollisionResponseToChannel(ECollisionChannel::ECC_Camera, ECollisionResponse::ECR_Ignore);*/
-    // Added to fix the issue of the player being able to shoot through the enemy's mesh
-    // GetCapsuleComponent()->SetCollisionResponseToChannel(ECollisionChannel::ECC_Pawn, ECollisionResponse::ECR_Block);
-
     GetCharacterMovement()->bOrientRotationToMovement = true;
     bUseControllerRotationPitch = false;
     bUseControllerRotationYaw = false;

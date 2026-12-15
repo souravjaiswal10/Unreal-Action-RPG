@@ -24,11 +24,11 @@ public:
 
 	// Distance from the character's center (cm)
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Orbit Movement")
-    float OrbitRadius{2000.f};
+    float OrbitRadius{4000.f};
 
     // Revolution speed around the character (degrees per second)
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Orbit Movement")
-    float OrbitSpeed{360.f};
+    float OrbitSpeed{2*360.f};
 
     // Vertical offset from the character's root (so it orbits at chest/waist height)
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Orbit Movement")
@@ -40,7 +40,7 @@ public:
 
     // Total degrees to revolve before finishing (e.g., 360.f = 1 full loop, 720.f = 2 loops)
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Orbit Movement")
-    float TotalOrbitDegrees{3*360.f};
+    float TotalOrbitDegrees{2*360.f};
 
 protected:
 	// Called when the game starts or when spawned

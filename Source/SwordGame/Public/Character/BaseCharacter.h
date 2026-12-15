@@ -58,7 +58,7 @@ public:
     void RotateToTarget(AActor* RotateTarget);
 
     UPROPERTY(EditAnywhere, Category = "Sword|AI")
-    float SearchRange{1000.f};
+    float SearchRange{5000.f};
 
 protected:
     void GiveStartupAbilities();
