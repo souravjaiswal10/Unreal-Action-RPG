@@ -11,7 +11,8 @@ TArray<AActor*> UPrimaryGameplayAbility::HitBoxOverlapTest(FGameplayEventData Pa
     TArray<AActor*> ActorsToIgnore;
     ActorsToIgnore.Add(GetAvatarActorFromActorInfo());
 
-    const auto* weapon{Cast<AWeapon>(Payload.OptionalObject)};
+    const auto* weaponObject{Cast<AWeapon>(Payload.OptionalObject)};
+    auto weapon{const_cast<AWeapon*>(weaponObject)};
     if (!IsValid(weapon)) {
         return TArray<AActor*>();
     }

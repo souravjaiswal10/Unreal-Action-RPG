@@ -94,9 +94,9 @@ void AWeapon::TriggerWeaponBoxTraceEvent() {
         CurrentWeaponTrace.WeaponOwner = GetWeaponOwner();
 
         // 4. Send the event using a specific Gameplay Tag
-        FGameplayTag EventTag{Tags::Events::Player::Combat::PrimaryAttackEnd};
+        //FGameplayTag EventTag{Tags::Events::Player::Combat::PrimaryAttackEnd};
 
         // This broadcasts the event directly into the ASC framework
-        ASC->HandleGameplayEvent(EventTag, &PayloadForHitReact);
+        //ASC->HandleGameplayEvent(EventTag, &PayloadForHitReact);
     }
 }

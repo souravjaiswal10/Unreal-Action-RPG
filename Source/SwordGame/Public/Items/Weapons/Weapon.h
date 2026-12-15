@@ -58,7 +58,7 @@ public:
     UStaticMeshComponent* GetItemMesh() const { return ItemMesh; }
 
     UFUNCTION(BlueprintCallable)
-    FWeaponTrace GetCurrentWeaponTrace() const { return CurrentWeaponTrace; }
+    FWeaponTrace& GetCurrentWeaponTrace() { return CurrentWeaponTrace; }
 
     USceneComponent* GetBoxTraceStart() const { return BoxTraceStart; }
 
@@ -96,6 +96,7 @@ private:
 
     AActor* WeaponOwner{};
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Sword|Weapon|Payload", meta = (AllowPrivateAccess = "true"))
     FGameplayEventData PayloadForHitReact{};
 
     FWeaponTrace CurrentWeaponTrace{};
