@@ -10,6 +10,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameObjects/PickUps/PickUps.h"
 #include "GameplayTags/Tags.h"
 #include "Items/Treasures/Treasures.h"
 #include "Items/Weapons/Weapon.h"
@@ -221,11 +222,13 @@ void AEnemyCharacter::HandleDeath() {
     AIController->StopMovement();
 
     TObjectPtr<UWorld> World{GetWorld()};
-    if (IsValid(World) && TreasureClasses.Num() > 0) {
+    if (IsValid(World) && PickUpClasses.Num() > 0) {
         FVector Location{GetActorLocation()};
-        Location.Z += 75.f;
-        const int32 Selection{FMath::RandRange(0, TreasureClasses.Num() - 1)};
-        World->SpawnActor<ATreasures>(TreasureClasses[Selection], Location, GetActorRotation());
+        Location.X += 50.f;
+        Location.Y += 50.f;
+        Location.Z += 50.f;
+        const int32 Selection{FMath::RandRange(0, PickUpClasses.Num() - 1)};
+        World->SpawnActor<APickUps>(PickUpClasses[Selection], Location, GetActorRotation());
     }
 }
 
@@ -270,17 +273,6 @@ void AEnemyCharacter::EnableMovementOnLanded(const FHitResult& Hit) {
 }
 
 void AEnemyCharacter::PawnSeen(APawn* SeenPawn) {
-    /*if (EnemyState == EEnemyState::EES_Chasing)
-        return;
-    if (SeenPawn->ActorHasTag(SwordCharacterTags::Player)) {
-        GetWorldTimerManager().ClearTimer(PatrolTimer);
-        GetCharacterMovement()->MaxWalkSpeed = 300.f;
-        CombatTarget = SeenPawn;
-        if (EnemyState != EEnemyState::EES_Attacking) {
-            EnemyState = EEnemyState::EES_Chasing;
-            MoveToTarget(CombatTarget);
-            UE_LOG(LogTemp, Warning, TEXT("Pawn Seen, Chase Player"));
-        }
-    }*/
+    /* [TODO] - Implement pawn seen logic */
     CombatTarget = SeenPawn;
 }
