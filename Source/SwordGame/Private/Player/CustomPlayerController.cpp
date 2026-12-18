@@ -113,7 +113,7 @@ void ACustomPlayerController::Aura() {
 }
 
 void ACustomPlayerController::TeleportTo() {
-    ActivateAbility(Tags::Abilities::TeleportTo);
+    ActivateAbility(Tags::Abilities::Effects::TeleportTo);
 }
 
 void ACustomPlayerController::ActivateAbility(const FGameplayTag& AbilityTag) const {

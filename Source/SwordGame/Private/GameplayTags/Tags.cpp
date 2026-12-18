@@ -12,7 +12,6 @@ namespace Tags {
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Secondary, "Tags.Abilities.Secondary", "Tag for the Secondary Ability")
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Tertiary, "Tags.Abilities.Tertiary", "Tag for the Tertiary Ability")
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Aura, "Tags.Abilities.Aura", "Tag for the Aura Ability")
-        UE_DEFINE_GAMEPLAY_TAG_COMMENT(TeleportTo, "Tags.Abilities.TeleportTo", "Tag for the Teleport To Ability")
         UE_DEFINE_GAMEPLAY_TAG_COMMENT(WeaponEquip, "Tags.Abilities.WeaponEquip", "Tag for the WeaponEquip Ability")
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(BlockHitReact, "Tags.Abilities.BlockHitReact", "Tag for the Block Hit React")
 
@@ -24,6 +23,7 @@ namespace Tags {
         UE_DEFINE_GAMEPLAY_TAG_COMMENT(Heal, "Tags.Abilities.Effects.Heal", "Tag for the Heal Ability")
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Magic, "Tags.Abilities.Effects.Magic", "Tag for the Magic Ability")
         UE_DEFINE_GAMEPLAY_TAG_COMMENT(PowerUp, "Tags.Abilities.Effects.PowerUp", "Tag for the PowerUp Ability")
+        UE_DEFINE_GAMEPLAY_TAG_COMMENT(TeleportTo, "Tags.Abilities.Effects.TeleportTo", "Tag for the Teleport To Ability")
         }
 	}
 

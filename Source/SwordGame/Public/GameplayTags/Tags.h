@@ -15,7 +15,6 @@ namespace Tags {
         UE_DECLARE_GAMEPLAY_TAG_EXTERN(Secondary);
         UE_DECLARE_GAMEPLAY_TAG_EXTERN(Tertiary);
         UE_DECLARE_GAMEPLAY_TAG_EXTERN(Aura);
-        UE_DECLARE_GAMEPLAY_TAG_EXTERN(TeleportTo);
         UE_DECLARE_GAMEPLAY_TAG_EXTERN(WeaponEquip);
         UE_DECLARE_GAMEPLAY_TAG_EXTERN(BlockHitReact);
 
@@ -27,6 +26,7 @@ namespace Tags {
             UE_DECLARE_GAMEPLAY_TAG_EXTERN(Heal);
             UE_DECLARE_GAMEPLAY_TAG_EXTERN(Magic);
             UE_DECLARE_GAMEPLAY_TAG_EXTERN(PowerUp);
+            UE_DECLARE_GAMEPLAY_TAG_EXTERN(TeleportTo);
         }
 	} // namespace Abilities
 
