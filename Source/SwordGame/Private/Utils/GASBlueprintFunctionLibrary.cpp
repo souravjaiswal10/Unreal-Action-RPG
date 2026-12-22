@@ -6,13 +6,12 @@
 #include "Character/BaseCharacter.h"
 #include "Character/EnemyCharacter.h"
 #include "Engine/OverlapResult.h"
-#include "InterchangeTranslatorBase.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 // Not required. Check again. Knockback.
 #include "Chaos/Deformable/ChaosDeformableSolverProxy.h"
-#include "ToolContextInterfaces.h"
+//#include "ToolContextInterfaces.h"
 
 EHitDirection UGASBlueprintFunctionLibrary::GetHitDirection(const FVector& TargetForward, const FVector& ToInstigator) {
     const double Dot{FVector::DotProduct(TargetForward, ToInstigator)};
