@@ -21,7 +21,7 @@ TArray<AActor*> UPrimaryGameplayAbility::HitBoxOverlapTest(FGameplayEventData Pa
 
     FHitResult BoxHit{};
     UKismetSystemLibrary::BoxTraceSingle(weapon, weapon->GetCurrentWeaponTrace().Start, weapon->GetCurrentWeaponTrace().End, FVector(15.f, 25.f, 10.f),
-        weapon->GetBoxTraceStart()->GetComponentRotation(), ETraceTypeQuery::TraceTypeQuery1, false, ActorsToIgnore, EDrawDebugTrace::ForDuration, BoxHit,
+        weapon->GetBoxTraceStart()->GetComponentRotation(), ETraceTypeQuery::TraceTypeQuery1, false, ActorsToIgnore, EDrawDebugTrace::None, BoxHit,
         true);
 
     ActorsHit.AddUnique(BoxHit.GetActor());

@@ -22,6 +22,4 @@ protected:
         const FGameplayAbilityActivationInfo ActivationInfo, bool bReplicateEndAbility, bool bWasCancelled) override;
 
 private:
-    UPROPERTY(EditAnywhere, Category = "Effects")
-    TSubclassOf<UGameplayEffect> AuraGameplayEffect{};
 };
