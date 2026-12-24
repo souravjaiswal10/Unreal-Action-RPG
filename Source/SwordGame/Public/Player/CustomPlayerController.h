@@ -12,19 +12,16 @@ class AItem;
 struct FInputActionValue;
 struct FGameplayTag;
 
-
 /**
- * 
+ *
  */
 UCLASS()
-class SWORDGAME_API ACustomPlayerController : public APlayerController
-{
-	GENERATED_BODY()
-	
+class SWORDGAME_API ACustomPlayerController : public APlayerController {
+    GENERATED_BODY()
+
 protected:
     virtual void SetupInputComponent() override;
 
-    
     /**
      * Callbacks for input
      */
@@ -75,4 +72,11 @@ private:
 
 public:
     void SetOverlappingItem();
+
+    /** This macro is what actually turns the C++ method into a Remote Procedure Call(
+    *  RPC) that the server sends across the network to run on a specific client.
+    * - Reliable  Guarantees the packet will arrive in order, even if packets drop over the network (Unreal resends it until acknowledged).
+    */
+    UFUNCTION(Client, Reliable)
+    void Client_QuitSession();
 };

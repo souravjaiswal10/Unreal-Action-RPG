@@ -9,6 +9,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/Character.h"
 #include "GameplayTags/Tags.h"
+#include "Kismet/KismetSystemLibrary.h"
 
 void ACustomPlayerController::SetupInputComponent() {
     Super::SetupInputComponent();
@@ -130,4 +131,8 @@ bool ACustomPlayerController::IsAlive() const {
     if (!IsValid(BaseCharacter))
         return false;
     return BaseCharacter->IsAlive();
+}
+
+void ACustomPlayerController::Client_QuitSession_Implementation() {
+    UKismetSystemLibrary::QuitGame(GetWorld(), this, EQuitPreference::Quit, false);
 }
