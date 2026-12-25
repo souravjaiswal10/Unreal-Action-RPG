@@ -5,6 +5,7 @@
 
 namespace Tags {
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(None, "Tags.None", "Tag for no tag")
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(EndOfPlay, "Tags.EndOfPlay", "Tag for the end of play event")
 	namespace Abilities {
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(ActivateOnGiven, "Tags.Abilities.ActivateOnGiven", "Tag for Abilities that should activate immediately once given.")
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Death, "Tags.Abilities.Death", "Tag for Abilities that should activate when the character dies.")

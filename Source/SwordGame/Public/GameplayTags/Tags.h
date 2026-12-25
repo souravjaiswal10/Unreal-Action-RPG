@@ -7,6 +7,7 @@
 
 namespace Tags {
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(None);
+    UE_DECLARE_GAMEPLAY_TAG_EXTERN(EndOfPlay);
 
 	namespace Abilities {
         UE_DECLARE_GAMEPLAY_TAG_EXTERN(ActivateOnGiven);
