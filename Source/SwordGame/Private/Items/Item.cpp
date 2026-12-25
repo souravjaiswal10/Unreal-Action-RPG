@@ -52,7 +52,7 @@ void AItem::BeginPlay() {
     Super::BeginPlay();
 
     if (GEngine) {
-        GEngine->AddOnScreenDebugMessage(1, 2.f, FColor::Cyan, FString("Item OnScreen Message!"));
+        //GEngine->AddOnScreenDebugMessage(1, 2.f, FColor::Cyan, FString("Item OnScreen Message!"));
     }
 
     Sphere->OnComponentBeginOverlap.AddDynamic(this, &AItem::OnSphereOverlap);

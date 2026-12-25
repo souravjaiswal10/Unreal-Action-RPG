@@ -17,7 +17,6 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "Net/UnrealNetwork.h"
-#include "Perception/PawnSensingComponent.h"
 #include "SwordGame/DebugMacros.h"
 
 AEnemyCharacter::AEnemyCharacter() {
@@ -32,10 +31,6 @@ AEnemyCharacter::AEnemyCharacter() {
     bUseControllerRotationPitch = false;
     bUseControllerRotationYaw = false;
     bUseControllerRotationRoll = false;
-
-    PawnSensing = CreateDefaultSubobject<UPawnSensingComponent>(TEXT("PawnSensing"));
-    PawnSensing->SightRadius = 4000.f;
-    PawnSensing->SetPeripheralVisionAngle(45.f);
 }
 
 void AEnemyCharacter::Tick(float DeltaTime) {
@@ -70,7 +65,7 @@ void AEnemyCharacter::Destroyed() {
     }
 
     if (IsValid(GEngine)) {
-        GEngine->AddOnScreenDebugMessage(-1, 3.f, FColor::Red, FString::Printf(TEXT("%s Destroying The Enemy Character!"), *GetName()));
+        //GEngine->AddOnScreenDebugMessage(-1, 3.f, FColor::Red, FString::Printf(TEXT("%s Destroying The Enemy Character!"), *GetName()));
     }
 }
 
@@ -200,9 +195,7 @@ void AEnemyCharacter::BeginPlay() {
     EnemyController = Cast<AAIController>(GetController());
     MoveToTarget(PatrolTarget);
 
-    if (PawnSensing) {
-        PawnSensing->OnSeePawn.AddDynamic(this, &AEnemyCharacter::PawnSeen);
-    }
+    // [TODO] - Implement perception component to detect player character using AIPerception Component
 }
 
 void AEnemyCharacter::PlayHitReactMontage(const FName& SectionName) {
@@ -224,8 +217,6 @@ void AEnemyCharacter::HandleDeath() {
     TObjectPtr<UWorld> World{GetWorld()};
     if (IsValid(World) && PickUpClasses.Num() > 0) {
         FVector Location{GetActorLocation()};
-        Location.X += 50.f;
-        Location.Y += 50.f;
         Location.Z += 50.f;
         const int32 Selection{FMath::RandRange(0, PickUpClasses.Num() - 1)};
         World->SpawnActor<APickUps>(PickUpClasses[Selection], Location, GetActorRotation());
@@ -270,9 +261,4 @@ void AEnemyCharacter::EnableMovementOnLanded(const FHitResult& Hit) {
     bIsBeingLaunched = false;
     UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, Tags::Events::Enemy::AttackEnd, FGameplayEventData());
     LandedDelegate.RemoveAll(this);
-}
-
-void AEnemyCharacter::PawnSeen(APawn* SeenPawn) {
-    /* [TODO] - Implement pawn seen logic */
-    CombatTarget = SeenPawn;
 }

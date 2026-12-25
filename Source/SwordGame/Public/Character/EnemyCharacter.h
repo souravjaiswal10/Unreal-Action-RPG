@@ -13,7 +13,6 @@ class UAnimMontage;
 class UAttributeSet;
 class AAIController;
 class AWeapon;
-class UPawnSensingComponent;
 class APickUps;
 
 
@@ -95,9 +94,6 @@ private:
     UPROPERTY(VisibleAnywhere)
     TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent{};
 
-    UPROPERTY(VisibleAnywhere)
-    TObjectPtr<UPawnSensingComponent> PawnSensing{};
-
     /**
      * Animation montages
      */
@@ -144,7 +140,4 @@ private:
 
     UPROPERTY(EditAnywhere)
     double AttackRadius = 150.f;
-
-    UFUNCTION()
-    void PawnSeen(APawn* SeenPawn);
 };
