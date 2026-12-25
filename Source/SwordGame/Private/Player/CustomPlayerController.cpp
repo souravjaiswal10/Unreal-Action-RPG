@@ -36,7 +36,7 @@ void ACustomPlayerController::SetupInputComponent() {
     EnhancedInputComponent->BindAction(SecondaryAction, ETriggerEvent::Started, this, &ThisClass::Secondary);
     EnhancedInputComponent->BindAction(TertiaryAction, ETriggerEvent::Started, this, &ThisClass::Tertiary);
     EnhancedInputComponent->BindAction(AuraAction, ETriggerEvent::Started, this, &ThisClass::Aura);
-    EnhancedInputComponent->BindAction(TeleportToAction, ETriggerEvent::Started, this, &ThisClass::TeleportTo);
+    EnhancedInputComponent->BindAction(TeleportToAction, ETriggerEvent::Started, this, &ThisClass::Teleport);
 }
 
 void ACustomPlayerController::Jump() {
@@ -113,7 +113,7 @@ void ACustomPlayerController::Aura() {
     ActivateAbility(Tags::Abilities::Aura);
 }
 
-void ACustomPlayerController::TeleportTo() {
+void ACustomPlayerController::Teleport() {
     ActivateAbility(Tags::Abilities::Effects::TeleportTo);
 }
 

@@ -17,16 +17,16 @@ struct FWeaponTrace {
     GENERATED_BODY()
 
     UPROPERTY(BlueprintReadOnly)
-    FVector Start;
+    FVector Start{FVector::ZeroVector};
 
     UPROPERTY(BlueprintReadOnly)
-    FVector End;
+    FVector End{FVector::ZeroVector};
 
     UPROPERTY(BlueprintReadOnly)
-    FVector ImpactPoint;
+    FVector ImpactPoint{FVector::ZeroVector};
 
     UPROPERTY(BlueprintReadOnly)
-    AActor* WeaponOwner;
+    TObjectPtr<AActor> WeaponOwner{};
 };
 
 /**

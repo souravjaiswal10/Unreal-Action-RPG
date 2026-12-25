@@ -35,7 +35,7 @@ protected:
     void Secondary();
     void Tertiary();
     void Aura();
-    void TeleportTo();
+    void Teleport();
     void ActivateAbility(const FGameplayTag& AbilityTag) const;
     bool IsAlive() const;
 
