@@ -3,6 +3,7 @@
 #include "Items/Weapons/Weapon.h"
 
 #include "AbilitySystemComponent.h"
+#include "Blueprint/UserWidget.h"
 #include "Character/PlayerCharacter.h"
 #include "Components/BoxComponent.h"
 #include "GameplayTags/Tags.h"
@@ -53,12 +54,36 @@ void AWeapon::BeginPlay() {
 void AWeapon::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
     bool bFromSweep, const FHitResult& SweepResult) {
     Super::OnSphereOverlap(OverlappedComponent, OtherActor, OtherComp, OtherBodyIndex, bFromSweep, SweepResult);
-    bEquip = true;
+
+    TObjectPtr<APawn> OverlappingPawn{Cast<APawn>(OtherActor)};
+    if (!OverlappingPawn || !OverlappingPawn->IsLocallyControlled()) {
+        return;
+    }
+
+    if (ItemState != EItemState::EIS_Equipped) {
+        if (!PickupWidgetInstance && PickupWidgetClass) {
+            if (TObjectPtr<APlayerController> PlayerController{Cast<APlayerController>(OverlappingPawn->GetController())}) {
+                PickupWidgetInstance = CreateWidget<UUserWidget>(PlayerController, PickupWidgetClass);
+            }
+        }
+
+        if (PickupWidgetInstance && !PickupWidgetInstance->IsInViewport()) {
+            PickupWidgetInstance->AddToViewport();
+        }
+    }
 }
 
 void AWeapon::OnSphereEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex) {
     Super::OnSphereEndOverlap(OverlappedComponent, OtherActor, OtherComp, OtherBodyIndex);
-    bEquip = false;
+
+    TObjectPtr<APawn> OverlappingPawn{Cast<APawn>(OtherActor)};
+    if (OverlappingPawn && OverlappingPawn->IsLocallyControlled()) {
+        if (ItemState == EItemState::EIS_Equipped) {
+            if (PickupWidgetInstance && PickupWidgetInstance->IsInViewport()) {
+                PickupWidgetInstance->RemoveFromParent();
+            }
+        }
+    }
 }
 
 void AWeapon::OnBoxOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
@@ -94,9 +119,9 @@ void AWeapon::TriggerWeaponBoxTraceEvent() {
         CurrentWeaponTrace.WeaponOwner = GetWeaponOwner();
 
         // 4. Send the event using a specific Gameplay Tag
-        //FGameplayTag EventTag{Tags::Events::Player::Combat::PrimaryAttackEnd};
+        // FGameplayTag EventTag{Tags::Events::Player::Combat::PrimaryAttackEnd};
 
         // This broadcasts the event directly into the ASC framework
-        //ASC->HandleGameplayEvent(EventTag, &PayloadForHitReact);
+        // ASC->HandleGameplayEvent(EventTag, &PayloadForHitReact);
     }
 }
