@@ -16,7 +16,7 @@ AGASPlayerState::AGASPlayerState() {
     AbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Mixed);
 
     AttributeSet = CreateDefaultSubobject<UGASAttributeSet>("AttributeSet");
-    Souls = 3;
+    Souls = 5;
 }
 
 UAbilitySystemComponent* AGASPlayerState::GetAbilitySystemComponent() const {
@@ -41,8 +41,8 @@ bool AGASPlayerState::DeductSoulOnDeath() {
     OnRep_Souls();
 
     if (Souls <= 0) {
-        if (TObjectPtr<ACustomGameMode> GM{GetWorld()->GetAuthGameMode<ACustomGameMode>()}) {
-            GM->HandleObjectiveComplete();
+        if (TObjectPtr<ACustomGameMode> GameMode{GetWorld()->GetAuthGameMode<ACustomGameMode>()}) {
+            GameMode->HandleObjectiveComplete();
         }
         return true; // All souls exhausted -> Game ending
     }
