@@ -2,9 +2,7 @@
 
 #pragma once
 
-/**
- * 
- */
+/** Weapon equipped state of a character. */
 UENUM(BlueprintType)
 enum class ECharacterState : uint8
 {
@@ -13,6 +11,7 @@ enum class ECharacterState : uint8
     ECS_EquippedTwoHandedWeapon UMETA(DisplayName = "Equipped Two-Handed Weapon")
 };
 
+/** Current action that controls whether movement or attacks are allowed. */
 UENUM(BlueprintType)
 enum class EActionState : uint8
 {
@@ -21,6 +20,7 @@ enum class EActionState : uint8
     EAS_EquippingWeapon UMETA(DisplayName = "Equipping Weapon")
 };
 
+/** Alive state or animation section used for a character's death pose. */
 UENUM(BlueprintType)
 enum class EDeathPose : uint8
 {
@@ -33,6 +33,7 @@ enum class EDeathPose : uint8
     EDP_Death6 UMETA(DisplayName = "Death6"),
 };
 
+/** High-level behavior state for enemy navigation and combat. */
 UENUM(BlueprintType)
 enum class EEnemyState : uint8
 {

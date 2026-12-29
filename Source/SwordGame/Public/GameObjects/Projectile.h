@@ -9,19 +9,23 @@
 class UProjectileMovementComponent;
 class UGameplayEffect;
 
+/** Moving damage actor that applies a Gameplay Effect when it overlaps a living player. */
 UCLASS()
 class SWORDGAME_API AProjectile : public AActor
 {
 	GENERATED_BODY()
 	
 public:	
-	// Sets default values for this actor's properties
+	/** Creates the projectile movement component. */
 	AProjectile();
-    virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
+
+	/** Applies damage effects and impact visuals when the projectile hits a living player. */
+	virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sword|Damage", meta = (ExposeOnSpawn, ClampMin = "0.0"))
     float Damage{-25.f};
 
+    /** Blueprint hook for playing projectile impact effects. */
     UFUNCTION(BlueprintImplementableEvent, Category = "Sword|Projectile")
     void SpawnImpactEffects();
 

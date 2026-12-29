@@ -12,7 +12,7 @@ class APlayerCharacter;
 class UCharacterMovementComponent;
 
 /**
- * 
+ * Feeds player movement and weapon state into the animation Blueprint each frame.
  */
 UCLASS()
 class SWORDGAME_API UPlayerAnimInstance : public UAnimInstance
@@ -20,7 +20,10 @@ class SWORDGAME_API UPlayerAnimInstance : public UAnimInstance
 	GENERATED_BODY()
 	
 public:
+    /** Caches the owning player and its movement component for animation updates. */
     virtual void NativeInitializeAnimation() override;
+
+    /** Refreshes ground speed, falling state, and equipped weapon state. */
     virtual void NativeUpdateAnimation(float DeltaTime) override;
 
     UPROPERTY(BlueprintReadOnly)

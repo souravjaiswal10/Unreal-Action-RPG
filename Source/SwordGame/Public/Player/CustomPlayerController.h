@@ -12,31 +12,49 @@ class AItem;
 struct FInputActionValue;
 struct FGameplayTag;
 
-/**
- *
- */
+/** Maps Enhanced Input actions to player movement, equipment, and gameplay abilities. */
 UCLASS()
 class SWORDGAME_API ACustomPlayerController : public APlayerController {
     GENERATED_BODY()
 
 protected:
+    /** Adds configured mapping contexts and binds Enhanced Input actions. */
     virtual void SetupInputComponent() override;
 
-    /**
-     * Callbacks for input
-     */
+    /** Starts jumping if the controlled character is alive. */
     void Jump();
+
+    /** Stops the controlled character's jump input. */
     void StopJumping();
+
+    /** Moves the pawn relative to the controller's yaw when actions permit movement. */
     void Move(const FInputActionValue& Value);
+
+    /** Applies yaw and pitch input to the controller view. */
     void Look(const FInputActionValue& Value);
+
+    /** Equips or unequips a weapon on the controlled player character. */
     void EKeyPressed();
 
+    /** Activates the primary ability and starts the character attack action. */
     void Primary();
+
+    /** Activates the secondary ability. */
     void Secondary();
+
+    /** Activates the tertiary ability. */
     void Tertiary();
+
+    /** Activates the aura ability. */
     void Aura();
+
+    /** Activates the teleport ability. */
     void Teleport();
+
+    /** Attempts to activate abilities matching the supplied gameplay tag. */
     void ActivateAbility(const FGameplayTag& AbilityTag) const;
+
+    /** Returns whether the controlled pawn is a living base character. */
     bool IsAlive() const;
 
 private:
@@ -71,12 +89,10 @@ private:
     TObjectPtr<UInputAction> TeleportToAction{};
 
 public:
+    /** Updates the controlled character's overlapping pickup reference. */
     void SetOverlappingItem();
 
-    /** This macro is what actually turns the C++ method into a Remote Procedure Call(
-    *  RPC) that the server sends across the network to run on a specific client.
-    * - Reliable  Guarantees the packet will arrive in order, even if packets drop over the network (Unreal resends it until acknowledged).
-    */
+    /** Requests that this client close its game session. */
     UFUNCTION(Client, Reliable)
     void Client_QuitSession();
 };

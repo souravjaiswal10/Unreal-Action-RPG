@@ -9,24 +9,25 @@
 class UCapsuleComponent;
 class USkeletalMeshComponent;
 
+/** Basic pawn with a capsule root and an attached skeletal mesh. */
 UCLASS()
 class SWORDGAME_API APlayerPawn : public APawn
 {
 	GENERATED_BODY()
 
 public:
-	// Sets default values for this pawn's properties
+	/** Creates the capsule root and attaches the skeletal mesh. */
 	APlayerPawn();
 
 protected:
-	// Called when the game starts or when spawned
+	/** Initializes the pawn when it enters play. */
 	virtual void BeginPlay() override;
 
 public:	
-	// Called every frame
+	/** Updates the pawn each frame. */
 	virtual void Tick(float DeltaTime) override;
 
-	// Called to bind functionality to input
+	/** Binds pawn input actions; currently no actions are added here. */
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 private:

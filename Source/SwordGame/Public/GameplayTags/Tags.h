@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "NativeGameplayTags.h"
 
+/** Native gameplay tag declarations grouped by ability, event, effect, and cooldown use. */
 namespace Tags {
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(None);
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(EndOfPlay);

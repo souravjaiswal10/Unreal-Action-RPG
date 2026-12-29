@@ -12,23 +12,27 @@ class UGeometryCollectionComponent;
 class UCapsuleComponent;
 class ATreasures;
 
+/** Destructible Chaos actor that spawns one configured treasure when it breaks. */
 UCLASS()
 class SWORDGAME_API ABreakableActors : public AActor {
 	GENERATED_BODY()
 
 public:	
-	// Sets default values for this actor's properties
+	/** Creates the geometry collection and pawn collision capsule. */
 	ABreakableActors();
-	// Called every frame
+
+	/** Performs the actor tick; ticking is disabled by default. */
 	virtual void Tick(float DeltaTime) override;
 
+	/** Spawns a random configured treasure once when the actor is hit. */
 	void OnHit(const FVector& ImpactPoint);
 
+	/** Handles the Chaos break event, spawns treasure, and schedules actor removal. */
 	UFUNCTION()
 	void OnGeometryBreak(const FChaosBreakEvent& ChaosBreakEvent);
 
 protected:
-	// Called when the game starts or when spawned
+	/** Enables and binds Chaos break notifications at startup. */
 	virtual void BeginPlay() override;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)

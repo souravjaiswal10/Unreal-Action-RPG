@@ -7,13 +7,14 @@
 #include "PrimaryGameplayAbility.generated.h"
 
 /**
- *
+ * Base for the player's primary attack, including a configurable weapon hit-box test.
  */
 UCLASS()
 class SWORDGAME_API UPrimaryGameplayAbility : public UGASGameplayAbility {
     GENERATED_BODY()
 
 public:
+    /** Traces the active weapon's swing and returns the actor at the impact point. */
     UFUNCTION(BlueprintCallable, Category = "Sword|Abilities|Primary|Overlap")
     TArray<AActor*> HitBoxOverlapTest(FGameplayEventData Payload);
 

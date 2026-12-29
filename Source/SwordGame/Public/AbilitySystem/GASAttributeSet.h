@@ -16,7 +16,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FAttributesInitialized);
     GAMEPLAYATTRIBUTE_VALUE_INITTER(PropertyName)
 
 /**
- * 
+ * Replicated health, mana, and treasure attributes used by Gameplay Ability System effects.
  */
 UCLASS()
 class SWORDGAME_API UGASAttributeSet : public UAttributeSet
@@ -24,8 +24,10 @@ class SWORDGAME_API UGASAttributeSet : public UAttributeSet
 	GENERATED_BODY()
 	
 public:
+    /** Registers the attributes and initialization state for network replication. */
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
+    /** Broadcasts the initialization event after the first Gameplay Effect executes. */
     virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data) override;
 
     UPROPERTY(BlueprintAssignable)
@@ -34,6 +36,7 @@ public:
     UPROPERTY(ReplicatedUsing = OnRep_AttributesInitialized)
     bool bAttributesInitialized{false};
 
+    /** Ensures the initialized flag is set and broadcasts its initialization event. */
     UFUNCTION()
     void OnRep_AttributesInitialized();
 
@@ -55,21 +58,27 @@ public:
     UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxTreasure)
     FGameplayAttributeData MaxTreasure;
 
+    /** Notifies the Ability System when replicated health changes. */
     UFUNCTION()
     void OnRep_Health(const FGameplayAttributeData& OldValue);
 
+    /** Notifies the Ability System when replicated maximum health changes. */
     UFUNCTION()
     void OnRep_MaxHealth(const FGameplayAttributeData& OldValue);
 
+    /** Notifies the Ability System when replicated mana changes. */
     UFUNCTION()
     void OnRep_Mana(const FGameplayAttributeData& OldValue);
 
+    /** Notifies the Ability System when replicated maximum mana changes. */
     UFUNCTION()
     void OnRep_MaxMana(const FGameplayAttributeData& OldValue);
 
+    /** Notifies the Ability System when replicated treasure changes. */
     UFUNCTION()
     void OnRep_Treasure(const FGameplayAttributeData& OldValue);
 
+    /** Notifies the Ability System when replicated maximum treasure changes. */
     UFUNCTION()
     void OnRep_MaxTreasure(const FGameplayAttributeData& OldValue);
 

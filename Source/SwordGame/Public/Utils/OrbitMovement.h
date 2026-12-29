@@ -10,17 +10,19 @@ class USphereComponent;
 class UStaticMeshComponent;
 class URotatingMovementComponent;
 
+/** Replicated axe actor that orbits its owner before destroying itself. */
 UCLASS()
 class SWORDGAME_API AOrbitMovement : public AActor
 {
 	GENERATED_BODY()
 	
 public:	
-	// Sets default values for this actor's properties
+	/** Creates the replicated root, axe mesh, and self-rotation component. */
 	AOrbitMovement();
 
-    UFUNCTION(BlueprintPure, Category = "Components")
-    UStaticMeshComponent* GetAxeMesh() const { return AxeMesh; }
+	/** Returns the axe mesh component. */
+	UFUNCTION(BlueprintPure, Category = "Components")
+	UStaticMeshComponent* GetAxeMesh() const { return AxeMesh; }
 
 	// Distance from the character's center (cm)
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Orbit Movement")
@@ -43,10 +45,11 @@ public:
     float TotalOrbitDegrees{2*360.f};
 
 protected:
-	// Called when the game starts or when spawned
+	/** Configures mesh spin and starts the orbit at the owner's facing angle. */
 	virtual void BeginPlay() override;
-    // Called every frame
-    virtual void Tick(float DeltaTime) override;
+
+	/** Advances the server-side orbit and destroys the axe after its configured rotation. */
+	virtual void Tick(float DeltaTime) override;
 
 private:
     UPROPERTY(VisibleAnywhere, Category = "Components")
