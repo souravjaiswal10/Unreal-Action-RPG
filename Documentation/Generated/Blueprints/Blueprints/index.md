@@ -1,0 +1,39 @@
+# Blueprints Blueprints
+
+| Asset | Parent class | Graphs | Variables |
+| :--- | :--- | :---: | :---: |
+| [BP_Base_Breakable](Blueprints/Breakables/BP_Base_Breakable.md) | `BreakableActors` | 2 | 0 |
+| [BP_Base_PickUps](GameObjects/PickUps/BP_Base_PickUps.md) | `PickUps` | 2 | 0 |
+| [BP_Base_Treasure](Blueprints/Items/PickUps/BP_Base_Treasure.md) | `Treasures` | 2 | 0 |
+| [BP_Breakable_Pot](Blueprints/Breakables/BP_Breakable_Pot.md) | `BP_Base_Breakable_C` | 2 | 0 |
+| [BP_Breakable_Pot_2](Blueprints/Breakables/BP_Breakable_Pot_2.md) | `BP_Base_Breakable_C` | 2 | 0 |
+| [BP_Breakable_Pot_3](Blueprints/Breakables/BP_Breakable_Pot_3.md) | `BP_Base_Breakable_C` | 2 | 0 |
+| [BP_Breakable_Pot_4](Blueprints/Breakables/BP_Breakable_Pot_4.md) | `BP_Base_Breakable_C` | 2 | 0 |
+| [BP_Breakable_Pot_5](Blueprints/Breakables/BP_Breakable_Pot_5.md) | `BP_Base_Breakable_C` | 2 | 0 |
+| [BP_Death_CameraShake](FX/BP_Death_CameraShake.md) | `CameraShakeBase` | 1 | 0 |
+| [BP_EndGame_PickUp](GameObjects/PickUps/BP_EndGame_PickUp.md) | `BP_Base_PickUps_C` | 2 | 0 |
+| [BP_FieldSystem](Blueprints/FieldSystems/BP_FieldSystem.md) | `FieldSystemActor` | 2 | 0 |
+| [BP_Game_Mode](GameMode/BP_Game_Mode.md) | `CustomGameMode` | 2 | 0 |
+| [BP_GameMode](GameMode/BP_GameMode.md) | `GameModeBase` | 2 | 0 |
+| [BP_Health_PickUp](GameObjects/PickUps/BP_Health_PickUp.md) | `BP_Base_PickUps_C` | 2 | 0 |
+| [BP_Impact_CameraShake](FX/BP_Impact_CameraShake.md) | `CameraShakeBase` | 1 | 0 |
+| [BP_Item](Blueprints/Items/BP_Item.md) | `Item` | 2 | 0 |
+| [BP_Mana_PickUp](GameObjects/PickUps/BP_Mana_PickUp.md) | `BP_Base_PickUps_C` | 2 | 0 |
+| [BP_PowerUp_PickUp](GameObjects/PickUps/BP_PowerUp_PickUp.md) | `BP_Base_PickUps_C` | 2 | 0 |
+| [BP_Projectile](GameObjects/BP_Projectile.md) | `Projectile` | 2 | 0 |
+| [BP_Teleport_PickUp](GameObjects/PickUps/BP_Teleport_PickUp.md) | `BP_Base_PickUps_C` | 2 | 0 |
+| [BP_TeleportPoint](Blueprints/TargetPoints/BP_TeleportPoint.md) | `TargetPoint` | 2 | 0 |
+| [BP_Treasure_Bracelett](Blueprints/Items/PickUps/BP_Treasure_Bracelett.md) | `BP_Base_Treasure_C` | 2 | 0 |
+| [BP_Treasure_Emerald](Blueprints/Items/PickUps/BP_Treasure_Emerald.md) | `BP_Base_Treasure_C` | 2 | 0 |
+| [BP_Treasure_Gold](Blueprints/Items/PickUps/BP_Treasure_Gold.md) | `BP_Base_Treasure_C` | 2 | 0 |
+| [BP_Treasure_Ruby](Blueprints/Items/PickUps/BP_Treasure_Ruby.md) | `BP_Base_Treasure_C` | 2 | 0 |
+| [BP_Treasure_Sapphire](Blueprints/Items/PickUps/BP_Treasure_Sapphire.md) | `BP_Base_Treasure_C` | 2 | 0 |
+| [BP_Treasure_SoulStone](Blueprints/Items/PickUps/BP_Treasure_SoulStone.md) | `BP_Base_Treasure_C` | 2 | 0 |
+| [BP_Treasure_Statue](Blueprints/Items/PickUps/BP_Treasure_Statue.md) | `BP_Base_Treasure_C` | 2 | 0 |
+| [GC_Attack_Secondary](AbilitySystem/GameplayCues/GC_Attack_Secondary.md) | `GameplayCueNotify_Burst` | 1 | 0 |
+| [GC_Attack_Tertiary](AbilitySystem/GameplayCues/GC_Attack_Tertiary.md) | `GameplayCueNotify_Burst` | 1 | 0 |
+| [GC_Attack_Tertiary_Looping](AbilitySystem/GameplayCues/GC_Attack_Tertiary_Looping.md) | `GameplayCueNotify_Looping` | 2 | 0 |
+| [GC_Burst_Impact](AbilitySystem/GameplayCues/GC_Burst_Impact.md) | `GameplayCueNotify_Burst` | 2 | 0 |
+| [GC_FootSteps](AbilitySystem/GameplayCues/GC_FootSteps.md) | `GameplayCueNotify_Burst` | 1 | 0 |
+| [GC_HitReact](AbilitySystem/GameplayCues/GC_HitReact.md) | `GameplayCueNotify_Actor` | 4 | 0 |
+| [GCN_TeleportTo](AbilitySystem/GameplayCues/GCN_TeleportTo.md) | `GameplayCueNotify_Actor` | 4 | 0 |
